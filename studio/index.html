@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My BP — 設計資產工作室</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <header class="brand">
+      <h1>My BP</h1>
+      <p class="brand-sub">設計資產工作室</p>
+    </header>
+
+    <nav class="filters" id="filters">
+      <button class="filter active" data-type="all">全部 <span class="count" id="c-all">0</span></button>
+      <button class="filter" data-type="style">風格 <span class="count" id="c-style">0</span></button>
+      <button class="filter" data-type="interface">介面 <span class="count" id="c-interface">0</span></button>
+      <button class="filter" data-type="principle">原理 <span class="count" id="c-principle">0</span></button>
+      <button class="filter" data-type="component">元件 <span class="count" id="c-component">0</span></button>
+      <button class="filter" data-type="composition">組合 <span class="count" id="c-composition">0</span></button>
+    </nav>
+
+    <div class="sidebar-section">
+      <input type="search" id="search" class="search" placeholder="搜尋資產名稱、標籤…" autocomplete="off">
+    </div>
+
+    <ul class="asset-list" id="asset-list"></ul>
+
+    <footer class="sidebar-footer">
+      <div class="status-line" id="index-status">讀取索引中…</div>
+      <button class="ghost-btn" id="btn-reload">重新讀取索引</button>
+    </footer>
+  </aside>
+
+  <main class="main">
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">◫</div>
+      <h2>資產庫還是空的</h2>
+      <p>左側會列出 <code>library/</code> 裡的所有資產。<br>
+         先建立第一份資產，或請 AI 用 <code>curator</code> 技能幫你建。</p>
+      <div class="empty-actions">
+        <button class="primary-btn" id="btn-template">看資產模板</button>
+      </div>
+    </div>
+
+    <article class="detail" id="detail" hidden>
+      <header class="detail-header">
+        <div class="detail-title-row">
+          <h2 id="d-name"></h2>
+          <span class="badge" id="d-status"></span>
+        </div>
+        <p class="detail-oneliner" id="d-oneliner"></p>
+        <div class="detail-meta" id="d-meta"></div>
+      </header>
+
+      <div class="detail-layout">
+        <section class="detail-body">
+          <div class="tabs" id="tabs">
+            <button class="tab active" data-pane="doc">說明</button>
+            <button class="tab" data-pane="preview">預覽</button>
+            <button class="tab" data-pane="tokens">參數</button>
+            <button class="tab" data-pane="agent">AI 指令</button>
+          </div>
+
+          <div class="pane active" id="pane-doc"><pre class="doc" id="d-doc"></pre></div>
+          <div class="pane" id="pane-preview">
+            <iframe id="d-preview" class="preview-frame" sandbox="allow-scripts"></iframe>
+            <p class="hint" id="preview-hint"></p>
+          </div>
+          <div class="pane" id="pane-tokens"><pre class="doc" id="d-tokens"></pre></div>
+          <div class="pane" id="pane-agent">
+            <p class="hint">複製下面這段，貼給任何 AI，它就會知道該怎麼用這份資產。</p>
+            <pre class="doc" id="d-agent"></pre>
+            <button class="primary-btn" id="btn-copy">複製指令</button>
+          </div>
+        </section>
+
+        <aside class="detail-aside">
+          <h3>資產資訊</h3>
+          <dl class="kv" id="d-kv"></dl>
+          <div class="aside-actions" id="d-actions"></div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+</div>
+<script src="studio.js"></script>
+</body>
+</html>

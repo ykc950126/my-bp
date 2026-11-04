@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-11-04T19:39:35.919Z",
+  "libraryRoot": "library",
+  "counts": {
+    "total": 1,
+    "byType": {
+      "style": 0,
+      "interface": 0,
+      "principle": 1,
+      "component": 0,
+      "composition": 0
+    },
+    "stable": 1,
+    "extractable": 1
+  },
+  "warnings": [],
+  "assets": [
+    {
+      "id": "calm-over-dense",
+      "type": "principle",
+      "name": "寧靜優先於密集",
+      "version": "1.0.0",
+      "status": "stable",
+      "oneLiner": "當你不確定一個元素該不該放進畫面時，預設答案是「不放」。",
+      "whenToUse": "當畫面上有不確定該不該放的資訊時，用這條原則決定留或刪",
+      "tags": [
+        "layout",
+        "focus",
+        "minimal",
+        "decision-rule"
+      ],
+      "related": [],
+      "extractable": true,
+      "updated": "2026-11-05",
+      "path": "library/principles/calm-over-dense",
+      "hasPreview": false,
+      "hasTokens": false,
+      "hasFiles": false
+    }
+  ]
+}

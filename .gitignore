@@ -1,0 +1,13 @@
+# 抽取產物是可重生成的快照——不必進版本庫
+# 若要讓下游以 git 方式取用，把這行註解掉即可。
+library/_exports/
+
+# 依賴與暫存
+node_modules/
+.scratch/
+*.log
+.DS_Store
+Thumbs.db
+
+# 專案記憶（本機索引，不共享）
+.dsh-project-memory/
